@@ -1,0 +1,1 @@
+{"code": "482913", "address": "127.0.0.1:47390", "expiresInSeconds": 300, "note": "Show the code and the address to the user. They enter them in 1C, section Administration, form Claude connection; the code works once."}

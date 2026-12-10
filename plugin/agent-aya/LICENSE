@@ -1,0 +1,60 @@
+"Commons Clause" License Condition v1.0
+
+The Software is provided to you by the Licensor under the License, as defined
+below, subject to the following condition.
+
+Without limiting other conditions in the License, the grant of rights under the
+License will not include, and the License does not grant to you, the right to
+Sell the Software.
+
+For purposes of the foregoing, "Sell" means practicing any or all of the rights
+granted to you under the License to provide to third parties, for a fee or other
+consideration (including without limitation fees for hosting or consulting/
+support services related to the Software), a product or service whose value
+derives, entirely or substantially, from the functionality of the Software. Any
+license notice or attribution required by the License must also include this
+Commons Clause License Condition notice.
+
+Clarification of the condition by the Licensor (a part of this notice):
+
+1. Not "Sell", allowed without an agreement with the Licensor, for a fee as well:
+   using the Software in your own work, including the accounting or other
+   services you provide to your clients with it; installing, updating and
+   setting up the Software, unchanged as it is published, for a client, alone
+   or as a part of a wider contract.
+2. "Sell", allowed only under a separate agreement with the Licensor:
+   modifying the Software or adapting it to the needs of a client or of a
+   company for a fee or other consideration (a change of its code, its 1C
+   extensions, its skill or its texts); providing the Software or a modified
+   version of it to third parties for a fee or other consideration, including
+   hosting it as a service.
+3. Modifying the Software for your own needs, and publishing a modified
+   version free of charge under this license with this notice, is allowed.
+
+Software: Agent aYa
+License: MIT
+Licensor: Aleksei Iaskeliainen (AleChief)
+
+---
+
+MIT License
+
+Copyright (c) 2026 Aleksei Iaskeliainen (AleChief)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

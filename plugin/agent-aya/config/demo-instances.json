@@ -1,0 +1,8 @@
+{
+  "note": "Demo data for the agent board until an infobase is linked. Never shown as real data.",
+  "instances": [
+    { "id": "bank-romashka", "typeId": "bank", "name": "Банк — ООО Ромашка", "level": "L3", "state": "working", "note": "разбирает 12 строк выписки", "attention": 0 },
+    { "id": "bank-lutik", "typeId": "bank", "name": "Банк — ООО Лютик", "level": "L2", "state": "waiting", "note": "2 вопроса: договор по оплате", "attention": 2, "questions": 2 },
+    { "id": "purchases-romashka", "typeId": "purchases", "name": "Закупки — ООО Ромашка", "level": "L1", "state": "idle", "note": "входящих нет", "attention": 0 }
+  ]
+}

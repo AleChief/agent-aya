@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-label="Рыжий кот спит, просыпается и превращается в большую голову-робота, робот обрабатывает документы, потом снова становится котом и засыпает">
+<style>
+/* 15 s loop, 1 s = 6.667 %:
+   0-5 s    sleep: the cat is curled up, breathes, Zzz           0-33.33 %
+   5-5.6    wakes: lifts the head, opens the eyes                 33.33-37.33
+   5.6-6.8  morph: the head rises and grows, the body folds in,
+            fur turns to metal, seams are drawn                   37.33-45.33
+   6.8-7.5  boot: antenna, visor opens, eyes light up             45.33-50
+   7.5-12.5 work: documents fly into the visor, checks pop out    50-83.33
+   12.5-13.1 power down: eyes dim, visor closes                   83.33-87.33
+   13.1-14.3 unmorph: metal to fur, the head shrinks and sinks    87.33-95.33
+   14.3-15  curls up and closes the eyes                          95.33-100
+   The head is one group for both forms, so the cat's features turn into the robot's in place:
+   ears -> armoured ears with LEDs, eyes -> visor, nose -> LED, mouth -> grille, whiskers -> cooling fins.
+   Pure SVG + CSS. Original drawing: a ginger tabby, not the 1C yellow cat. */
+svg{--bg:#f4f6f4;--fg:#1c2329;--muted:#66717a;--fur:#f0a35e;--stripe:#d9803a;--cream:#fbe3c4;--pink:#f1a99a;
+      --steel:#6f8fae;--steel-dark:#3f5a75;--visor:#12222e;--glow:#7fe3c4;--amber:#f2b84b;color-scheme:light}
+@media (prefers-color-scheme:dark){svg{--bg:#12171b;--fg:#e2e7ea;--muted:#9aa6af;--visor:#0a141b;color-scheme:dark}}
+.vb{transform-box:view-box;transform-origin:0 0}
+.fb{transform-box:fill-box;transform-origin:center}
+.loop{animation-duration:15s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+
+/* the shared head travels from the floor to the centre and grows */
+.head{animation-name:head}
+@keyframes head{
+  0%,33.33%{transform:translate(100px,182px) scale(1) rotate(0)}
+  37.33%{transform:translate(102px,174px) scale(1.06) rotate(-8deg)}
+  45.33%,87.33%{transform:translate(160px,112px) scale(2.3) rotate(0)}
+  95.33%,100%{transform:translate(100px,182px) scale(1) rotate(0)}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
+
+/* fur turns to metal */
+.wipe{animation-name:wipe;transform-box:fill-box;transform-origin:center top}
+@keyframes wipe{0%,39%{transform:scaleY(0)}46%,85%{transform:scaleY(1)}91%,100%{transform:scaleY(0)}}
+.scanline{animation-name:scanline;opacity:0}
+@keyframes scanline{0%,38.5%{opacity:0;transform:translateY(-48px)}39%{opacity:1;transform:translateY(-48px)}46%{opacity:1;transform:translateY(32px)}46.5%,84.5%{opacity:0;transform:translateY(32px)}85%{opacity:1;transform:translateY(32px)}91%{opacity:1;transform:translateY(-48px)}91.5%,100%{opacity:0;transform:translateY(-48px)}}
+.cat-only{animation-name:cat-only}
+@keyframes cat-only{0%,42.5%{opacity:1}44%,87%{opacity:0}88.5%,100%{opacity:1}}
+.robot-only{animation-name:robot-only}
+@keyframes robot-only{0%,44%{opacity:0}47%,84%{opacity:1}87%,100%{opacity:0}}
+.seam{stroke-dasharray:60;animation-name:seam}
+@keyframes seam{0%,44%{stroke-dashoffset:60}48%,84%{stroke-dashoffset:0}87%,100%{stroke-dashoffset:60}}
+
+/* eyes: closed (sleep) -> open (awake) -> visor (robot) */
+.eyes-closed{animation-name:eyes-closed}
+@keyframes eyes-closed{0%,33.3%{opacity:1}33.4%,96.5%{opacity:0}96.6%,100%{opacity:1}}
+.eyes-open{animation-name:eyes-open}
+@keyframes eyes-open{0%,33.3%{opacity:0}33.4%,42%{opacity:1}44%,88%{opacity:0}90%,96.5%{opacity:1}96.6%,100%{opacity:0}}
+.visor{animation-name:visor}
+@keyframes visor{0%,45%{transform:scaleX(0)}49%,84%{transform:scaleX(1)}87.33%,100%{transform:scaleX(0)}}
+.robot-eyes{animation-name:robot-eyes}
+@keyframes robot-eyes{0%,47.5%{opacity:0}50%,83%{opacity:1}85%,100%{opacity:0}}
+.look{animation:look 1.6s ease-in-out infinite}
+@keyframes look{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+.scan{animation:scan 1.2s linear infinite}
+@keyframes scan{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+
+/* robot parts */
+.antenna{animation-name:antenna;transform-box:fill-box;transform-origin:center bottom}
+@keyframes antenna{0%,43%{transform:scaleY(0)}47%,86%{transform:scaleY(1)}90%,100%{transform:scaleY(0)}}
+.blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{0%{fill:var(--amber)}50%{fill:var(--glow)}}
+.gear{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eq{animation:eq .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center bottom}
+.eq2{animation-delay:.2s}.eq3{animation-delay:.4s}
+@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+
+/* body folds into the head and comes back */
+.body{animation-name:catbody;transform-box:fill-box;transform-origin:left center}
+@keyframes catbody{0%,36%{transform:scale(1);opacity:1}44%,89%{transform:scale(.15);opacity:0}95.33%,100%{transform:scale(1);opacity:1}}
+.breath{animation:breath 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.06)}}
+.tail{animation:tail 4s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+
+/* sleep, flash, work scene, shadow, labels */
+.zzz{animation-name:zzz}
+@keyframes zzz{0%,32%{opacity:1}34%,97%{opacity:0}100%{opacity:1}}
+.z{animation:z 2.4s ease-out infinite;opacity:0}
+.z2{animation-delay:.8s}.z3{animation-delay:1.6s}
+@keyframes z{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(16px,-40px) scale(1.2)}}
+.flash{animation-name:flash;opacity:0}
+@keyframes flash{0%,40%{opacity:0;transform:scale(.3)}44%{opacity:.85;transform:scale(1)}49%{opacity:0;transform:scale(1.7)}86%{opacity:0;transform:scale(.3)}90%{opacity:.7;transform:scale(1)}94%,100%{opacity:0;transform:scale(1.6)}}
+.shadow{animation-name:shadow}
+@keyframes shadow{0%,44%{opacity:0}48%,84%{opacity:.35}88%,100%{opacity:0}}
+.work{animation-name:work}
+@keyframes work{0%,50%{opacity:0}52%,81%{opacity:1}83%,100%{opacity:0}}
+.doc{animation:doc 1.8s ease-in infinite;opacity:0}
+.d2{animation-delay:.6s}.d3{animation-delay:1.2s}
+@keyframes doc{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:1}80%{opacity:1;transform:translate(-96px,8px) scale(.4)}100%{opacity:0;transform:translate(-104px,10px) scale(.15)}}
+.done{animation:done 1.8s ease-out infinite;opacity:0}
+.k2{animation-delay:.6s}.k3{animation-delay:1.2s}
+@keyframes done{0%,40%{opacity:0;transform:translate(0,0) scale(.4)}55%{opacity:1;transform:translate(-10px,-4px) scale(1)}100%{opacity:0;transform:translate(-42px,-18px) scale(.9)}}
+.label{opacity:0}
+.l-sleep{animation-name:l-sleep}.l-morph{animation-name:l-morph}.l-work{animation-name:l-work}.l-back{animation-name:l-back}
+@keyframes l-sleep{0%,31%{opacity:1}33%,97%{opacity:0}100%{opacity:1}}
+@keyframes l-morph{0%,33%{opacity:0}35%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes l-work{0%,49%{opacity:0}51%,82%{opacity:1}84%,100%{opacity:0}}
+@keyframes l-back{0%,83%{opacity:0}85%,96%{opacity:1}98%,100%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-iteration-count:1!important}}
+</style>
+  <line x1="24" y1="214" x2="296" y2="214" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  <ellipse class="shadow loop" cx="160" cy="214" rx="54" ry="6" fill="var(--steel-dark)"/>
+
+  <!-- BODY of the sleeping cat (folds into the head during the morph) -->
+  <g class="body loop">
+    <g class="breath">
+      <g class="tail"><path d="M214 196 C 246 194, 246 222, 212 216 C 182 211, 150 220, 126 212" fill="none" stroke="var(--stripe)" stroke-width="11" stroke-linecap="round"/></g>
+      <ellipse cx="166" cy="194" rx="58" ry="24" fill="var(--fur)"/>
+      <path d="M150 172 q4 8 0 14 M168 171 q4 9 0 16 M186 173 q4 8 0 14" fill="none" stroke="var(--stripe)" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="128" cy="210" rx="13" ry="6" fill="var(--cream)"/>
+    </g>
+  </g>
+
+  <!-- transformation flash -->
+  <g class="flash loop fb"><circle cx="160" cy="112" r="78" fill="none" stroke="var(--glow)" stroke-width="5"/></g>
+
+  <!-- SHARED HEAD: drawn around (0,0), moved and scaled as one -->
+  <defs><clipPath id="wipe"><rect class="wipe loop" x="-50" y="-48" width="100" height="82"/></clipPath></defs>
+  <g class="head loop vb">
+    <g class="bob">
+      <!-- antenna (robot) -->
+      <g class="antenna loop">
+        <line x1="0" y1="-30" x2="0" y2="-43" stroke="var(--steel-dark)" stroke-width="2"/>
+        <circle class="blink" cx="0" cy="-45" r="3"/>
+      </g>
+      <!-- fur head -->
+      <path d="M-27 -10 L-22 -41 L-5 -26 Z" fill="var(--fur)"/><path d="M5 -26 L22 -41 L27 -10 Z" fill="var(--fur)"/>
+      <g fill="var(--pink)"><path d="M-22 -15 L-19.5 -33 L-10 -24 Z"/><path d="M10 -24 L19.5 -33 L22 -15 Z"/></g>
+      <circle cx="0" cy="0" r="30" fill="var(--fur)"/>
+      <!-- cat features -->
+      <g class="cat-only loop">
+        <path d="M-7 -29 l2 8 M0 -30 l0 9 M7 -29 l-2 8" stroke="var(--stripe)" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="0" cy="11" rx="14" ry="9" fill="var(--cream)"/>
+        <path d="M-3 5 L3 5 L0 8.5 Z" fill="var(--pink)"/>
+        <path d="M-6 11.5 q3 4 6 0 q3 4 6 0" fill="none" stroke="#5a4636" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <path class="cat-only loop" d="M-12 8 L-36 3 M-12 11 L-36 13 M12 8 L36 3 M12 11 L36 13" stroke="#5a4636" stroke-width="1.1" stroke-linecap="round"/>
+      <g class="eyes-closed loop" fill="none" stroke="#5a4636" stroke-width="2" stroke-linecap="round">
+        <path d="M-17 -4 q5 4 10 0"/><path d="M7 -4 q5 4 10 0"/>
+      </g>
+      <g class="eyes-open loop">
+        <ellipse cx="-12" cy="-5" rx="5.5" ry="6.5" fill="#fff"/><ellipse cx="12" cy="-5" rx="5.5" ry="6.5" fill="#fff"/>
+        <ellipse cx="-12" cy="-4" rx="2.2" ry="4.6" fill="#2f4a2f"/><ellipse cx="12" cy="-4" rx="2.2" ry="4.6" fill="#2f4a2f"/>
+      </g>
+      <!-- armour head: revealed top-down by the scan wipe, fur features stay underneath -->
+      <g clip-path="url(#wipe)">
+        <path d="M-27 -10 L-22 -41 L-5 -26 Z" fill="var(--steel-dark)"/><path d="M5 -26 L22 -41 L27 -10 Z" fill="var(--steel-dark)"/>
+        <circle cx="-19" cy="-27" r="2" fill="var(--glow)"/><circle cx="19" cy="-27" r="2" fill="var(--glow)"/>
+        <circle cx="0" cy="0" r="30" fill="var(--steel)"/>
+      </g>
+      <rect class="scanline loop" x="-36" y="-1.5" width="72" height="3" rx="1.5" fill="var(--glow)"/>
+      <!-- robot features -->
+      <g class="robot-only loop">
+        <path class="seam loop" d="M-30 4 q10 5 19 2 M30 4 q-10 5 -19 2" fill="none" stroke="var(--steel-dark)" stroke-width="1.6"/>
+        <!-- whiskers become cooling fins -->
+        <path d="M-15 9 L-34 6 M-15 13 L-34 15 M15 9 L34 6 M15 13 L34 15" stroke="var(--steel-dark)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="-34" cy="6" r="1.4" fill="var(--glow)"/><circle cx="34" cy="6" r="1.4" fill="var(--glow)"/>
+        <!-- nose becomes an LED, mouth a grille -->
+        <circle class="blink" cx="0" cy="6" r="2"/>
+        <rect class="eq" x="-8" y="12" width="3" height="6" rx="1" fill="var(--steel-dark)"/>
+        <rect class="eq eq2" x="-1.5" y="12" width="3" height="6" rx="1" fill="var(--steel-dark)"/>
+        <rect class="eq eq3" x="5" y="12" width="3" height="6" rx="1" fill="var(--steel-dark)"/>
+        <g class="gear" style="transform-box:fill-box;transform-origin:center">
+          <circle cx="-17" cy="22" r="3.6" fill="none" stroke="var(--steel-dark)" stroke-width="2" stroke-dasharray="2 1.4"/>
+        </g>
+        <g class="gear" style="transform-box:fill-box;transform-origin:center;animation-direction:reverse">
+          <circle cx="17" cy="22" r="3.6" fill="none" stroke="var(--steel-dark)" stroke-width="2" stroke-dasharray="2 1.4"/>
+        </g>
+      </g>
+      <!-- visor opens over the eyes -->
+      <g class="visor loop fb">
+        <rect x="-24" y="-13" width="48" height="17" rx="6" fill="var(--visor)"/>
+      </g>
+      <g class="robot-eyes loop">
+        <g class="look">
+          <rect x="-18" y="-9" width="10" height="9" rx="2.5" fill="var(--glow)"/>
+          <rect x="8" y="-9" width="10" height="9" rx="2.5" fill="var(--glow)"/>
+        </g>
+        <rect class="scan" x="-.6" y="-12" width="1.2" height="15" fill="#fff" opacity=".35"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- WORK: documents fly into the visor, checks pop out -->
+  <g class="work loop">
+    <g fill="#fff" stroke="var(--muted)" stroke-width="1">
+      <g class="doc"><rect x="262" y="96" width="20" height="26" rx="2"/><path d="M266 103 h12 M266 108 h12 M266 113 h8" stroke="var(--steel)"/></g>
+      <g class="doc d2"><rect x="270" y="122" width="20" height="26" rx="2"/><path d="M274 129 h12 M274 134 h12 M274 139 h8" stroke="var(--steel)"/></g>
+      <g class="doc d3"><rect x="258" y="70" width="20" height="26" rx="2"/><path d="M262 77 h12 M262 82 h12 M262 87 h8" stroke="var(--steel)"/></g>
+    </g>
+    <g font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#2f8f5b">
+      <text class="done" x="62" y="104">✓</text>
+      <text class="done k2" x="58" y="126">✓</text>
+      <text class="done k3" x="66" y="84">✓</text>
+    </g>
+  </g>
+
+  <!-- Zzz -->
+  <g class="zzz loop" font-family="Segoe UI, sans-serif" font-weight="700" fill="var(--muted)">
+    <text class="z" x="118" y="146" font-size="15">z</text>
+    <text class="z z2" x="118" y="146" font-size="19">z</text>
+    <text class="z z3" x="118" y="146" font-size="23">Z</text>
+  </g>
+
+  <!-- phase labels -->
+  <g font-family="Segoe UI, sans-serif" font-size="14" text-anchor="middle" fill="var(--fg)">
+    <text class="label loop l-sleep" x="160" y="248">спит · ждёт работу</text>
+    <text class="label loop l-morph" x="160" y="248">просыпается · превращается</text>
+    <text class="label loop l-work" x="160" y="248">работает · проводит документы</text>
+    <text class="label loop l-back" x="160" y="248">закончил · засыпает</text>
+  </g>
+</svg>

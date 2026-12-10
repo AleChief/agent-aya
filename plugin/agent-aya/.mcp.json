@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "aya": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${CLAUDE_PLUGIN_ROOT}/bridge/aya-bridge.ps1"
+      ]
+    }
+  }
+}
