@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Агенты: три кота-робота, третий на паузе">
+<!-- Agent aYa: the head of the cat robot of cat-robot.svg. -->
+<style>
+svg{--steel:#6f8fae;--steel-dark:#3f5a75;--visor:#12222e;--glow:#3fbf98;--amber:#e3a12f;--off:#a9b3bc;--paper:#ffffff;--mark:#1c2329}
+@media (prefers-color-scheme:dark){svg{--steel:#7f9dbb;--steel-dark:#4d6884;--visor:#0a141b;--glow:#7fe3c4;--amber:#f2b84b;--off:#5d6872;--paper:#1a2127}}
+</style>
+<g transform="translate(-.6 6.2) scale(.5)"><g>
+  <path d="M4.6 9.4 6.4 3.2l4.1 4.4zM19.4 9.4 17.6 3.2l-4.1 4.4z" fill="var(--steel-dark)"/>
+  <rect x="3.8" y="6.6" width="16.4" height="13.6" rx="5" fill="var(--steel)"/>
+  <rect x="6.2" y="10.6" width="11.6" height="4.8" rx="2.4" fill="var(--visor)"/>
+  <circle cx="9.4" cy="13" r="1.15" fill="var(--glow)"/>
+  <circle cx="14.6" cy="13" r="1.15" fill="var(--glow)"/>
+  <rect x="10.6" y="17.2" width="2.8" height="1" rx=".5" fill="var(--steel-dark)"/>
+</g></g>
+<g transform="translate(6 1.4) scale(.5)"><g>
+  <path d="M4.6 9.4 6.4 3.2l4.1 4.4zM19.4 9.4 17.6 3.2l-4.1 4.4z" fill="var(--steel-dark)"/>
+  <rect x="3.8" y="6.6" width="16.4" height="13.6" rx="5" fill="var(--steel)"/>
+  <rect x="6.2" y="10.6" width="11.6" height="4.8" rx="2.4" fill="var(--visor)"/>
+  <circle cx="9.4" cy="13" r="1.15" fill="var(--glow)"/>
+  <circle cx="14.6" cy="13" r="1.15" fill="var(--glow)"/>
+  <rect x="10.6" y="17.2" width="2.8" height="1" rx=".5" fill="var(--steel-dark)"/>
+</g></g>
+<g transform="translate(12.6 6.2) scale(.5)"><g>
+  <path d="M4.6 9.4 6.4 3.2l4.1 4.4zM19.4 9.4 17.6 3.2l-4.1 4.4z" fill="var(--off)"/>
+  <rect x="3.8" y="6.6" width="16.4" height="13.6" rx="5" fill="var(--off)"/>
+  <rect x="6.2" y="10.6" width="11.6" height="4.8" rx="2.4" fill="var(--visor)" opacity=".55"/>
+  <path d="M8.3 13h2.2M13.5 13h2.2" stroke="var(--off)" stroke-width="1" stroke-linecap="round"/>
+</g></g>
+</svg>

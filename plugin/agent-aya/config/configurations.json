@@ -1,0 +1,5 @@
+{
+  "configurations": [
+    { "id": "AccountingCorp30", "names": ["БухгалтерияПредприятия", "AccountingCorp"], "title": "1С:Бухгалтерия предприятия 3.0", "status": "supported" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Agent aYa",
+  "version": "9.27 (движок 0.1.0.199, запись 0.1.0.90, канал 0.1.0.34, установщик 0.1.0.19, 2026-12-10)",
+  "installer": {
+    "file": "aya-installer.epf",
+    "sha256": "add6d7be8fff37a97077d5ccff316afafc4491636bd99f6e5e671b3434a4f3db",
+    "version": "0.1.0.19"
+  },
+  "requires": {
+    "platform": "8.3.27",
+    "configurations": [
+      "БухгалтерияПредприятия"
+    ]
+  },
+  "extensions": [
+    {
+      "name": "AgentAYa",
+      "file": "AgentAYa.cfe",
+      "sha256": "8787e851f3248cc0dc17473bb94746b94cf3b8291392d2ffaae3a5510499d7dc",
+      "safeMode": true,
+      "protection": false,
+      "optional": false
+    },
+    {
+      "name": "AgentAYaWrite",
+      "file": "AgentAYaWrite.cfe",
+      "sha256": "34dd1423d3402dc50d52a59b76187e42b95bb2f01b814117b99de39888129a84",
+      "safeMode": false,
+      "protection": false,
+      "optional": true
+    },
+    {
+      "name": "AgentAYaLink",
+      "file": "AgentAYaLink.cfe",
+      "sha256": "72934f52711d635ddf99f0e5025339f62a057e0fe323dfd8c10f2cf8c25d6a5a",
+      "safeMode": false,
+      "protection": false,
+      "optional": false
+    }
+  ]
+}

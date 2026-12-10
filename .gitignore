@@ -1,0 +1,13 @@
+# Results of the eval runs (run-evals.ps1)
+plugin/agent-aya/evals/results/
+# Claude Code settings of a local install of the plugin in a clone (not .claude-plugin/)
+.claude/
+# Editors, the system, leftovers
+.vscode/
+.idea/
+*.swp
+*.bak
+*.tmp
+*.log
+Thumbs.db
+.DS_Store

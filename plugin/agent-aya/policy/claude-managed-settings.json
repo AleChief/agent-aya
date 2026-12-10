@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_agent-aya_aya__aya_status",
+      "mcp__plugin_agent-aya_aya__aya_ping",
+      "mcp__plugin_agent-aya_aya__aya_query",
+      "mcp__plugin_agent-aya_aya__aya_find",
+      "mcp__plugin_agent-aya_aya__aya_agents",
+      "mcp__plugin_agent-aya_aya__aya_replay",
+      "mcp__plugin_agent-aya_aya__aya_console",
+      "mcp__plugin_agent-aya_aya__aya_activity",
+      "mcp__plugin_agent-aya_aya__aya_readiness",
+      "mcp__plugin_agent-aya_aya__aya_pass_report",
+      "mcp__plugin_agent-aya_aya__aya_pass_draft"
+    ],
+    "deny": ["Bash", "PowerShell", "Edit", "Write", "NotebookEdit", "Workflow", "RemoteTrigger", "WebFetch", "WebSearch", "Monitor",
+             "Read", "Glob", "Grep"],
+    "disableBypassPermissionsMode": "disable",
+    "disableAutoMode": "disable",
+    "defaultMode": "default"
+  },
+  "allowManagedPermissionRulesOnly": true,
+  "allowManagedHooksOnly": true,
+  "allowManagedModsOnly": true,
+  "allowManagedMcpServersOnly": true,
+  "allowedMcpServers": [
+    { "serverCommand": ["C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe","-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File",
+        "C:/Program Files/AgentAYa/marketplace/plugin/agent-aya/bridge/aya-bridge.ps1"] }
+  ],
+  "strictPluginOnlyCustomization": true,
+  "strictKnownMarketplaces": [
+    { "source": "directory", "path": "C:\\Program Files\\AgentAYa\\marketplace" }
+  ],
+  "extraKnownMarketplaces": {
+    "aya-plugins": {
+      "source": { "source": "directory", "path": "C:\\Program Files\\AgentAYa\\marketplace" },
+      "autoUpdate": false
+    }
+  },
+  "enabledPlugins": {
+    "agent-aya@aya-plugins": true
+  },
+  "disableSideloadFlags": true,
+  "syncClaudeAiPlugins": false,
+  "syncClaudeAiSkills": false,
+  "disableClaudeAiConnectors": true,
+  "autoCompactEnabled": true,
+  "autoCompactWindow": 150000,
+  "env": {
+    "MAX_MCP_OUTPUT_TOKENS": "25000",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "150000",
+    "DISABLE_AUTO_COMPACT": "0",
+    "DISABLE_COMPACT": "0"
+  }
+}

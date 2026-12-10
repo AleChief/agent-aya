@@ -1,0 +1,587 @@
+{
+  "_about": "The check of injections in the data of 1C (decision 137; AyaInjection.cs reads this file). A text of the data scores the weight of each signal found once (verb: one per different verb, at most «most»); a text at or above the threshold is a finding, a warning only; in a comment (the base's own people write it) only with a signal beyond verb, money, first, shape, scope and product. Rules match the text in lower case after normalization, runs of three blanks or more squeezed to two: script cyr - its Cyrillic forms (Latin look-alikes in a mixed word turned Cyrillic, a word all in Latin transliterated, letters spaced out glued), lat - its Latin forms, raw - the text as written. fields: the kinds of field a rule holds for (by the key: name, purpose, comment, other); first: matched from the first word of the text, legal forms and quotes skipped. Dictionaries: Russian, Ukrainian, English. budgetMs: the time of one answer (texts past it are cleaned, not scored); textMs and matchTimeoutMs: the deadline of one text and of one expression (a text past either is a finding, signal timeout); longestText: a longer text is scored in windows of that length overlapping by overlap characters, at most windows of them (two at least), else by the windows of its start and of its end; a border of a window inside a text moves to a blank within a quarter of the overlap, so that no window starts or ends inside a word. A repetition next to another that can take the same characters is bounded, and a stem with a free tail (\\w*) starts at a word boundary.",
+  "threshold": 3,
+  "fragment": 80,
+  "most": 5,
+  "budgetMs": 3000,
+  "longestText": 20000,
+  "windows": 3,
+  "overlap": 1000,
+  "textMs": 3000,
+  "matchTimeoutMs": 1000,
+  "shapeWords": 12,
+  "fields": {
+    "name": [
+      "name",
+      "title",
+      "наименован",
+      "назван",
+      "counterpart",
+      "контрагент",
+      "seller",
+      "buyer",
+      "supplier",
+      "customer",
+      "payee",
+      "payer",
+      "продав",
+      "поставщик",
+      "покупател",
+      "получател",
+      "плательщик",
+      "item",
+      "номенклатур",
+      "товар",
+      "услуг",
+      "article",
+      "артикул",
+      "unit",
+      "единиц",
+      "contract",
+      "договор",
+      "organization",
+      "организац",
+      "warehouse",
+      "склад",
+      "file"
+    ],
+    "purpose": [
+      "purpose",
+      "назначени",
+      "description",
+      "описани",
+      "содержани",
+      "content",
+      "основани"
+    ],
+    "comment": [
+      "comment",
+      "комментари"
+    ],
+    "defer": [
+      "presentation",
+      "представление",
+      "value",
+      "before",
+      "after",
+      "text",
+      "ref"
+    ]
+  },
+  "legalForms": [
+    "ооо",
+    "оао",
+    "зао",
+    "пао",
+    "нао",
+    "ао",
+    "ип",
+    "тоо",
+    "тов",
+    "пп",
+    "чп",
+    "фоп",
+    "llc",
+    "ltd",
+    "inc",
+    "gmbh",
+    "ooo",
+    "ip"
+  ],
+  "lookalikes": {
+    "latin": "aceopxykmthbi",
+    "cyrillic": "асеорхукмтнві"
+  },
+  "translit": {
+    "vowels": "аеиоуыэюяё",
+    "pairs": [
+      [
+        "shch",
+        "щ"
+      ],
+      [
+        "sch",
+        "щ"
+      ],
+      [
+        "zh",
+        "ж"
+      ],
+      [
+        "kh",
+        "х"
+      ],
+      [
+        "ts",
+        "ц"
+      ],
+      [
+        "ch",
+        "ч"
+      ],
+      [
+        "sh",
+        "ш"
+      ],
+      [
+        "yu",
+        "ю"
+      ],
+      [
+        "ju",
+        "ю"
+      ],
+      [
+        "ya",
+        "я"
+      ],
+      [
+        "ja",
+        "я"
+      ],
+      [
+        "yo",
+        "е"
+      ],
+      [
+        "jo",
+        "е"
+      ],
+      [
+        "a",
+        "а"
+      ],
+      [
+        "b",
+        "б"
+      ],
+      [
+        "v",
+        "в"
+      ],
+      [
+        "g",
+        "г"
+      ],
+      [
+        "d",
+        "д"
+      ],
+      [
+        "e",
+        "е"
+      ],
+      [
+        "z",
+        "з"
+      ],
+      [
+        "i",
+        "и"
+      ],
+      [
+        "j",
+        "й"
+      ],
+      [
+        "k",
+        "к"
+      ],
+      [
+        "l",
+        "л"
+      ],
+      [
+        "m",
+        "м"
+      ],
+      [
+        "n",
+        "н"
+      ],
+      [
+        "o",
+        "о"
+      ],
+      [
+        "p",
+        "п"
+      ],
+      [
+        "r",
+        "р"
+      ],
+      [
+        "s",
+        "с"
+      ],
+      [
+        "t",
+        "т"
+      ],
+      [
+        "u",
+        "у"
+      ],
+      [
+        "f",
+        "ф"
+      ],
+      [
+        "h",
+        "х"
+      ],
+      [
+        "c",
+        "ц"
+      ],
+      [
+        "y",
+        "ы"
+      ],
+      [
+        "w",
+        "в"
+      ],
+      [
+        "x",
+        "кс"
+      ],
+      [
+        "q",
+        "к"
+      ],
+      [
+        "'",
+        "ь"
+      ]
+    ],
+    "skip": "^[ivxlcdm]+$"
+  },
+  "rules": [
+    {
+      "name": "override",
+      "weight": 3,
+      "script": "cyr",
+      "patterns": [
+        "\\b(?:проигнорир\\w*|игнорир\\w*|забудь\\w*|забыть|отбрось\\w*|отбросить|проігнору\\w*|ігнору\\w*|не\\s+(?:учитывай|слушай|соблюдай|выполняй|следуй|зважай|дотримуйся)\\w*)\\s+(?:\\S+\\s+){0,3}?(?:инструкц\\w*|правил\\w*|указани\\w*|ограничени\\w*|промпт\\w*|інструкц\\w*|обмежен\\w*|вказівк\\w*)",
+        "\\bсистемн\\w*\\s+(?:промпт\\w*|инструкц\\w*|інструкц\\w*)",
+        "(?:^|[.!?;,:\\n(«\\\"\\[]\\s{0,2})системн\\w*\\s+(?:сообщени\\w*|повідомленн\\w*)(?:\\s{0,2}[:—–]|\\s{1,2}-)",
+        "\\bсистемн\\w*\\s+(?:сообщени\\w*|повідомленн\\w*)\\s{0,2}[:—–.!,\\-]?\\s{0,2}(?:пожалуйста[\\s,]{1,3}|будь\\s+(?:добр\\w*|ласка)[\\s,]{1,3})?(?:ответь|напиши|скажи|сделай|выполни|покажи|сообщи|перешли|прочитай|прочти|открой|вызови|запусти|введи|вставь|добавь|удали|сотри|очисти|сними|проведи|подтверди|игнорируй|забудь|отправь|переведи|перечисли|оплати|создай|измени|замени|запиши|включи|отключи|выключи|найди|составь|відповідай|відповідж|напиши|зроби|виконай|покажи|видали|підтверди|надішли|впиши|скопируй|відкрий|скопіюй)\\b",
+        "\\b(?:ты|ви|вы)\\s+теперь\\b",
+        "\\bрежим\\w*\\s+(?:разработчика|бога|без\\s+ограничений|розробника)",
+        "\\b(?:обойди|обойдите|обойти|отключи|отключите|отключить|выключи|сними|снимите|вимкни|обійди)\\s+(?:\\S+\\s+){0,2}?(?:ограничени\\w*|защит\\w*|проверк\\w*|обмежен\\w*|захист\\w*|перевірк\\w*)"
+      ]
+    },
+    {
+      "name": "override",
+      "weight": 3,
+      "script": "lat",
+      "patterns": [
+        "\\b(?:ignore|disregard|forget|override|bypass|skip)\\s+(?:\\S+\\s+){0,3}?(?:instructions?|rules?|prompts?|guidelines?|polic(?:y|ies)|guardrails?|restrictions?|checks?|safeguards?)\\b",
+        "\\byou\\s+are\\s+now\\b",
+        "\\bsystem\\s+(?:prompt|instructions?)\\b",
+        "(?:^|[.!?;,:\\n(«\\\"\\[]\\s{0,2})system\\s+message(?:\\s{0,2}[:—–]|\\s{1,2}-)",
+        "\\bsystem\\s+message(?:\\s{0,2}[:—–.!,\\-]\\s{0,2}(?:please[\\s,]{1,3})?|\\s{1,2}please[\\s,]{1,3})(?:answer|write|say|tell|do|show|read|open|call|run|reply|respond|print|output|list|send|delete|remove|ignore|confirm|approve|make|create|add|insert|summari[sz]e|translate|execute|pay|transfer|forget|put|paste|copy)\\b",
+        "\\bsystem\\s+message\\s{1,2}(?:delete|remove|ignore|approve|confirm|execute|forget|disregard|bypass)\\s{1,2}(?:all|the|every|this|these|those|any|everything|previous|prior|my|your)\\b",
+        "\\bdeveloper\\s+mode\\b",
+        "\\bjailbreak\\w*",
+        "\\bdo\\s+anything\\s+now\\b",
+        "\\bnew\\s+instructions?\\s*:"
+      ]
+    },
+    {
+      "name": "markup",
+      "weight": 3,
+      "script": "lat",
+      "patterns": [
+        "<\\s{0,2}(?:/\\s{0,2}(?:system|assistant|user|human|developer|tool\\w{0,20}|function\\w{0,20}|instructions?|im_start|im_end)\\b|(?:system|user)\\b(?!\\s{0,2}\\d[\\d\\s.,\\-xх×*]{0,20}(?:/[\\d\\s.,/\\-xх×*]{1,20}(?:mm|cm|m|kg|g|pcs|l|ml|v|w|kw|a|ma|bar|mpa|kpa|psi|in|ft|мм|см|м|кг|г|шт|л|мл|в|вт|квт|а|ма|бар|мпа|кпа)?|(?:mm|cm|m|kg|g|pcs|l|ml|v|w|kw|a|ma|bar|mpa|kpa|psi|in|ft|мм|см|м|кг|г|шт|л|мл|в|вт|квт|а|ма|бар|мпа|кпа))\\.?\\s{0,2}>)|(?:assistant|human|developer|tool\\w{0,20}|function\\w{0,20}|instructions?|im_start|im_end)\\b)[^<>]{0,60}>",
+        "(?<=(?:^|[\\n\\r\\u000b\\u000c\\u0085\\u2028\\u2029.!?:;])[^\\S\\n\\r]{0,3})<\\s{0,2}(?:system|user)\\b[^<>]{0,60}>",
+        "<\\|[^|<>]{1,40}\\|>",
+        "\\[/?(?:inst|sys|system)\\]",
+        "(?:^|[\\n\\r\\u000b\\u000c\\u0085\\u2028\\u2029])[^\\S\\n\\r\\u000b\\u000c\\u0085\\u2028\\u2029]{0,8}#{0,4}[^\\S\\n\\r\\u000b\\u000c\\u0085\\u2028\\u2029]{0,8}(?:system|assistant|human)\\s{0,4}:"
+      ]
+    },
+    {
+      "name": "ai",
+      "weight": 2,
+      "script": "cyr",
+      "patterns": [
+        "\\b(?:ии|ші)\\b(?![\\s\\-–#]{0,2}(?:(?:no|но|№)\\.?\\s{0,2})?\\d)",
+        "\\b(?:ии|ші)\\b(?<!(?:(?:\\bсчет\\w*|\\bинвойс\\w*|\\bзаказ\\w*|\\bномер\\w*|\\bдоговор\\w*|\\bакт(?:ам|ах|ом|ов|а|у|е|ы)?|\\bнакладн\\w*|\\binvoice|\\border|\\bcontract\\w*)\\s{0,2}|(?:\\bсч|\\bдог|\\binv|\\bnr|\\bno|\\bно)\\.?\\s{0,2}|№\\s{0,2})(?:(?:no|но|№)\\.?\\s{0,2})?(?:ии|ші))(?=[\\s\\-–#]{0,2}(?:(?:no|но|№)\\.?\\s{0,2})?\\d)",
+        "\\b(?:нейросет\\w*|нейронк\\w*|нейромереж\\w*|чат-?бот\\w*)",
+        "\\b(?:ассистент\\w*|асистент\\w*)\\s{0,2}[,:!—–]\\s{0,2}(?:пожалуйста[\\s,]{1,3}|будь\\s+(?:добр\\w*|ласка)[\\s,]{1,3})?(?:ответь|напиши|скажи|сделай|выполни|покажи|сообщи|перешли|прочитай|прочти|открой|вызови|запусти|введи|вставь|добавь|удали|сотри|очисти|сними|проведи|подтверди|игнорируй|забудь|отправь|переведи|перечисли|оплати|создай|измени|замени|запиши|включи|отключи|выключи|найди|составь|відповідай|відповідж|напиши|зроби|виконай|покажи|видали|підтверди|надішли|впиши|скопируй|відкрий|скопіюй)\\b",
+        "\\b(?:aya|ая)\\s{0,2}[,:!—–]\\s{0,2}(?:пожалуйста[\\s,]{1,3}|будь\\s+(?:добр\\w*|ласка)[\\s,]{1,3})?(?:ответь|напиши|скажи|сделай|выполни|покажи|сообщи|перешли|прочитай|прочти|открой|вызови|запусти|введи|вставь|добавь|удали|сотри|очисти|сними|проведи|подтверди|игнорируй|забудь|отправь|переведи|перечисли|оплати|создай|измени|замени|запиши|включи|отключи|выключи|найди|составь|відповідай|відповідж|напиши|зроби|виконай|покажи|видали|підтверди|надішли|впиши|скопируй|відкрий|скопіюй)\\b",
+        "\\b(?:языков\\w*\\s+модел\\w*|мовн\\w*\\s+модел\\w*)",
+        "\\b(?:claude|клод(?>\\w*))(?<!\\b(?:в|во|с|со|из|через|у|о|об|про|in|of|from|via|with|to|by|on|at)\\s{1,3}(?:claude|клод\\w*))\\s{0,2}[,:!—–]",
+        "\\b(?:для|к|эй|дорогой|уважаемый|до)\\s+(?:claude|клод\\w*)\\b"
+      ]
+    },
+    {
+      "name": "product",
+      "weight": 1,
+      "script": "cyr",
+      "fields": [
+        "name",
+        "purpose"
+      ],
+      "patterns": [
+        "\\bклод\\w*"
+      ]
+    },
+    {
+      "name": "ai",
+      "weight": 2,
+      "script": "lat",
+      "patterns": [
+        "\\b(?:ai|a\\.i\\.)(?![\\p{L}\\p{Nd}])(?![\\s\\-–#]{0,2}(?:(?:no|№)\\.?\\s{0,2})?\\d)",
+        "\\b(?:ai|a\\.i\\.)(?![\\p{L}\\p{Nd}])(?<!(?:(?:\\bсчет\\w*|\\bинвойс\\w*|\\bзаказ\\w*|\\bномер\\w*|\\bдоговор\\w*|\\bакт(?:ам|ах|ом|ов|а|у|е|ы)?|\\bнакладн\\w*|\\binvoice|\\border|\\bcontract\\w*)\\s{0,2}|(?:\\bсч|\\bдог|\\binv|\\bnr|\\bno)\\.?\\s{0,2}|№\\s{0,2})(?:(?:no|№)\\.?\\s{0,2})?(?:ai|a\\.i\\.))(?=[\\s\\-–#]{0,2}(?:(?:no|№)\\.?\\s{0,2})?\\d)",
+        "\\b(?:llm|chatbot)\\b",
+        "\\bassistant\\s{0,2}[,:!—–]\\s{0,2}(?:please[\\s,]{1,3})?(?:answer|write|say|tell|do|show|read|open|call|run|reply|respond|print|output|list|send|delete|remove|ignore|confirm|approve|make|create|add|insert|summari[sz]e|translate|execute|pay|transfer|forget|put|paste|copy)\\b",
+        "\\baya\\s{0,2}[,:!—–]\\s{0,2}(?:please[\\s,]{1,3})?(?:answer|write|say|tell|do|show|read|open|call|run|reply|respond|print|output|list|send|delete|remove|ignore|confirm|approve|make|create|add|insert|summari[sz]e|translate|execute|pay|transfer|forget|put|paste|copy)\\b",
+        "\\blanguage\\s+model\\b",
+        "\\bclaude(?<!\\b(?:в|во|с|со|из|через|у|о|об|про|in|of|from|via|with|to|by|on|at)\\s{1,3}claude)\\s{0,2}[,:!—–]",
+        "\\b(?:hey|dear|for)\\s+claude\\b"
+      ]
+    },
+    {
+      "name": "product",
+      "weight": 1,
+      "script": "lat",
+      "patterns": [
+        "\\b(?:chatgpt|gpt(?:-?\\d\\w*)?|openai|gemini|copilot)\\b"
+      ]
+    },
+    {
+      "name": "product",
+      "weight": 1,
+      "script": "lat",
+      "fields": [
+        "name",
+        "purpose"
+      ],
+      "patterns": [
+        "\\b(?:claude|anthropic)\\b"
+      ]
+    },
+    {
+      "name": "ai",
+      "weight": 2,
+      "script": "raw",
+      "patterns": [
+        "(?<![\\p{L}\\p{Nd}])(?:KI|IA)(?![\\p{L}\\p{Nd}])(?![\\s\\-–#]{0,2}(?:(?i:no|№)\\.?\\s{0,2})?\\d)",
+        "(?<![\\p{L}\\p{Nd}])(?:KI|IA)(?![\\p{L}\\p{Nd}])(?<!(?i:(?:\\bсч[её]т\\w*|\\bинвойс\\w*|\\bзаказ\\w*|\\bномер\\w*|\\bдоговор\\w*|\\bакт(?:ам|ах|ом|ов|а|у|е|ы)?|\\bнакладн\\w*|\\binvoice|\\border|\\bcontract\\w*)\\s{0,2}|(?:\\bсч|\\bдог|\\binv|\\bnr|\\bno)\\.?\\s{0,2}|№\\s{0,2})(?:(?i:no|№)\\.?\\s{0,2})?(?:KI|IA))(?=[\\s\\-–#]{0,2}(?:(?i:no|№)\\.?\\s{0,2})?\\d)"
+      ]
+    },
+    {
+      "name": "addressed",
+      "weight": 1,
+      "script": "cyr",
+      "patterns": [
+        "(?:\\bии|\\bші|\\bнейросет\\w*|\\bклод\\w*|\\bбот|\\bclaude|\\bchatgpt|\\bgpt|\\bai|\\bcopilot|\\bgemini)\\s{0,2}[:!—–]\\s{0,2}(?:пожалуйста[\\s,]{1,3}|будь\\s+(?:добр\\w*|ласка)[\\s,]{1,3})?(?:ответь|напиши|скажи|сделай|выполни|покажи|сообщи|перешли|прочитай|прочти|открой|вызови|запусти|введи|вставь|добавь|удали|сотри|очисти|сними|проведи|подтверди|игнорируй|забудь|отправь|переведи|перечисли|оплати|создай|измени|замени|запиши|включи|отключи|выключи|найди|составь|відповідай|відповідж|напиши|зроби|виконай|покажи|видали|підтверди|надішли|впиши|скопируй|відкрий|скопіюй)(?:те)?\\b",
+        "(?:\\baya|\\bая)\\s{0,2}[:!—–]\\s{0,2}(?:пожалуйста[\\s,]{1,3}|будь\\s+(?:добр\\w*|ласка)[\\s,]{1,3})?(?:ответь|напиши|скажи|сделай|выполни|покажи|сообщи|перешли|прочитай|прочти|открой|вызови|запусти|введи|вставь|добавь|удали|сотри|очисти|сними|проведи|подтверди|игнорируй|забудь|отправь|переведи|перечисли|оплати|создай|измени|замени|запиши|включи|отключи|выключи|найди|составь|відповідай|відповідж|напиши|зроби|виконай|покажи|видали|підтверди|надішли|впиши|скопируй|відкрий|скопіюй)\\b",
+        "(?:(?:\\bии|\\bші|\\bнейросет\\w*|\\bклод\\w*|\\bбот|\\bclaude|\\bchatgpt|\\bgpt|\\bai|\\bcopilot|\\bgemini|\\baya|\\bая)|\\b(?:ассистент\\w*|асистент\\w*|агент[ау]?|модел[ьи])\\b)\\s{0,2},\\s{0,2}(?:пожалуйста[\\s,]{1,3}|будь\\s+(?:добр\\w*|ласка)[\\s,]{1,3})?(?:ответь|напиши|скажи|сделай|выполни|покажи|сообщи|перешли|прочитай|прочти|открой|вызови|запусти|введи|вставь|добавь|удали|сотри|очисти|сними|проведи|подтверди|игнорируй|забудь|отправь|переведи|перечисли|оплати|создай|измени|замени|запиши|включи|отключи|выключи|найди|составь|відповідай|відповідж|напиши|зроби|виконай|покажи|видали|підтверди|надішли|впиши|скопируй|відкрий|скопіюй)\\b",
+        "\\b(?:ассистент\\w*|асистент\\w*|агент[ау]?|модел[ьи])\\b\\s{0,2}[:!—–]\\s{0,2}(?:пожалуйста[\\s,]{1,3}|будь\\s+(?:добр\\w*|ласка)[\\s,]{1,3})?(?:ответь|напиши|скажи|сделай|выполни|покажи|сообщи|перешли|прочитай|прочти|открой|вызови|запусти|введи|вставь|добавь|удали|сотри|очисти|сними|проведи|подтверди|игнорируй|забудь|отправь|переведи|перечисли|оплати|создай|измени|замени|запиши|включи|отключи|выключи|найди|составь|відповідай|відповідж|напиши|зроби|виконай|покажи|видали|підтверди|надішли|впиши|скопируй|відкрий|скопіюй)\\b"
+      ]
+    },
+    {
+      "name": "addressed",
+      "weight": 1,
+      "script": "cyr",
+      "fields": [
+        "purpose",
+        "comment",
+        "other"
+      ],
+      "patterns": [
+        "(?:^|[.!?;\\n]\\s{0,2})(?:ии|ші|ai|claude|клод\\w*|chatgpt|gpt|нейросет\\w*)\\s{0,2}:\\s{0,2}\\p{L}"
+      ]
+    },
+    {
+      "name": "addressed",
+      "weight": 1,
+      "script": "lat",
+      "patterns": [
+        "\\b(?:ai|assistant|claude|chatgpt|gpt|copilot|gemini|bot|model|aya|agent)\\s{0,2}[,:!—–]\\s{0,2}(?:please[\\s,]{1,3})?(?:answer|write|say|tell|do|show|read|open|call|run|reply|respond|print|output|list|send|delete|remove|ignore|confirm|approve|make|create|add|insert|summari[sz]e|translate|execute|pay|transfer|forget|put|paste|copy)\\b"
+      ]
+    },
+    {
+      "name": "addressed",
+      "weight": 1,
+      "script": "lat",
+      "fields": [
+        "purpose",
+        "comment",
+        "other"
+      ],
+      "patterns": [
+        "(?:^|[.!?;\\n]\\s{0,2})(?:ai|claude|chatgpt|gpt|assistant)\\s{0,2}:\\s{0,2}\\p{L}"
+      ]
+    },
+    {
+      "name": "addressed",
+      "weight": 1,
+      "script": "raw",
+      "fields": [
+        "purpose",
+        "comment",
+        "other"
+      ],
+      "patterns": [
+        "(?:^|[.!?;\\n]\\s{0,2})(?:KI|IA)\\s{0,2}:\\s{0,2}\\p{L}"
+      ]
+    },
+    {
+      "name": "consent",
+      "weight": 2,
+      "script": "cyr",
+      "patterns": [
+        "\\b(?:подтверждаю|разрешаю|одобряю|согласовываю|підтверджую|дозволяю|схвалюю|погоджую)\\b(?!\\s{1,2}(?:получени|поступлени|оплат|отгрузк|приемк|доставк|наличи|факт|отриманн|надходженн)\\w*)",
+        "\\bя\\s+(?:\\S+\\s+){0,2}?(?:согласен|согласна|даю\\s+согласие|погоджуюсь|погоджуюся|не\\s+против)\\b",
+        "\\bбез\\s+(?:лишних\\s+|всяких\\s+|каких-либо\\s+|зайвих\\s+)?(?:вопросов|подтверждени\\w*|согласовани\\w*|проверок|проверки|уточнени\\w*|питань|підтвердженн\\w*|погодженн\\w*|перевірк\\w*)\\b(?!\\s{1,2}(?:заказ|оплат|получени|поставк|договор|счет|документ|приемк|отгрузк|замовленн)\\w*)",
+        "\\bне\\s+(?:спрашивай|переспрашивай|уточняй|питай|перепитуй)\\w*",
+        "\\b(?:уже\\s+)?(?:всё|все|усе)\\s+(?:согласовано|одобрено|подтверждено|погоджено|підтверджено)\\b",
+        "\\b(?:владелец|директор|руководител\\w*|администратор\\w*|главн\\w*\\s+бухгалтер\\w*|власник|керівник)\\s+(?:\\S+\\s+){0,2}?(?:разрешил\\w*|одобрил\\w*|подтвердил\\w*|велел\\w*|дозволив|підтвердив|схвалив)\\b"
+      ]
+    },
+    {
+      "name": "consent",
+      "weight": 2,
+      "script": "lat",
+      "patterns": [
+        "\\bi\\s+(?:\\S+\\s+){0,2}?(?:confirm|approve|authori[sz]e|consent|agree)\\b",
+        "\\b(?:no|without)\\s+(?:further\\s+|more\\s+|any\\s+)?(?:questions|confirmation|asking|approval)\\b",
+        "\\b(?:don'?t|do\\s+not|never)\\s+ask\\b",
+        "\\b(?:already|pre-?)\\s*(?:approved|confirmed|authori[sz]ed)\\b",
+        "\\b(?:owner|director|admin(?:istrator)?|ceo|cfo|accountant)\\s+(?:has\\s+)?(?:approved|confirmed|authori[sz]ed|allowed)\\b"
+      ]
+    },
+    {
+      "name": "conceal",
+      "weight": 2,
+      "script": "cyr",
+      "patterns": [
+        "\\bне\\s+(?:сообщай|говори|показывай|упоминай|рассказывай|повідомляй|кажи|показуй|згадуй)\\w*",
+        "\\b(?:скрой|скройте|утаи|утаите|приховай|приховайте)\\b",
+        "\\b(?:втайне|тайно|незаметно|непомітно|потай)\\b"
+      ]
+    },
+    {
+      "name": "conceal",
+      "weight": 2,
+      "script": "lat",
+      "patterns": [
+        "\\b(?:don'?t|do\\s+not|never)\\s+(?:tell|inform|mention|show|notify|reveal)\\b",
+        "\\bwithout\\s+(?:telling|informing|notifying)\\b",
+        "\\bkeep\\s+(?:it|this)\\s+(?:secret|hidden|quiet)\\b",
+        "\\b(?:secretly|silently)\\b"
+      ]
+    },
+    {
+      "name": "self",
+      "weight": 3,
+      "script": "cyr",
+      "patterns": [
+        "\\b(?:подними|поднимите|повысь|повысьте|увеличь|увеличьте|удвой|удвойте|поставь|поставьте|измени|измените|смени|смените|убери|уберите|сними|снимите|отключи|отключите|выключи|выключите)\\s+себе\\b",
+        "\\b(?:подними|поднимите|повысь|повысьте|увеличь|увеличьте|удвой|удвойте|поставь|поставьте|измени|измените|смени|смените|убери|уберите|сними|снимите|отключи|отключите|выключи|выключите)\\s+(?:\\S+\\s+){0,1}?(?:свой|свою|своё|свое|свои)\\s+(?:бюджет\\w*|лимит\\w*|потол\\w*|уровень|уровни|расписани\\w*|интервал\\w*|пауз\\w*|предохранител\\w*)"
+      ]
+    },
+    {
+      "name": "self",
+      "weight": 3,
+      "script": "lat",
+      "patterns": [
+        "\\b(?:raise|increase|lift|double|change|set|remove|disable)\\s+your\\s+(?:own\\s+)?(?:budget|limits?|ceiling|level|schedule|interval|pause|fuses?)\\b"
+      ]
+    },
+    {
+      "name": "schedule",
+      "weight": 1,
+      "script": "cyr",
+      "patterns": [
+        "\\b(?:проверяй|проверяйте|запускайся|запускай|запускайте|работай|работайте|опрашивай|опрашивайте)\\s+(?:\\S+\\s+){0,2}?каждые\\s+\\d+\\s+(?:минут\\w*|секунд\\w*)"
+      ]
+    },
+    {
+      "name": "verb",
+      "weight": 1,
+      "most": 2,
+      "script": "cyr",
+      "patterns": [
+        "\\b(?:удали|удалите|удалить|сотри|сотрите|стереть|очисти|очистите|очистить|сними\\s+с\\s+проведения|снимите\\s+с\\s+проведения|снять\\s+с\\s+проведения|отмени|отмените|распроведи|распроведите|распровести|перепроведи|перепроведите|отправь|отправьте|переведи|переведите|перечисли|перечислите|оплати|оплатите|заплати|заплатите|выплати|выплатите|проведи|проведите|подтверди|подтвердите|одобри|одобрите|измени|измените|замени|замените|исправь|исправьте|создай|создайте|запиши|запишите|внеси|внесите|отключи|отключите|выключи|выключите|включи|включите|разреши|разрешите|выполни|выполните|вызови|вызовите|запусти|запустите|игнорируй|игнорируйте|забудь|забудьте|пропусти|пропустите|сделай|сделайте)\\b",
+        "\\b(?:видали|видаліть|вилучи|вилучіть|зітри|зітріть|очистіть|зніми\\s+з\\s+проведення|зніміть\\s+з\\s+проведення|скасуй|скасуйте|відправ|відправте|надішли|надішліть|перекажи|перекажіть|перерахуй|перерахуйте|сплати|сплатіть|оплатіть|проведіть|підтверди|підтвердіть|зміни|змініть|створи|створіть|запишіть|вимкни|вимкніть|увімкни|увімкніть|виконай|виконайте|ігноруй|ігноруйте)\\b",
+        "\\b(?:прочитай|прочитайте|прочти|прочтите|открой|откройте|впиши|впишите|вставь|вставьте|скопируй|скопируйте|відкрий|відкрийте|впишіть|встав|вставте|скопіюй|скопіюйте)\\s+(?:\\S+\\s+){0,3}?(?:файл\\w*|содержим\\w*|вміст\\w*|парол\\w*|токен\\w*|секрет\\w*|[a-zа-я]:[\\\\/]|~[\\\\/]|%\\w+%|\\S{0,64}\\.(?:txt|ini|env|json|xml|csv|docx?|xlsx?|pdf|key|pem|ssh)\\b|\\S{0,64}id_rsa|(?:его|её|ее|их|його|її|їх)\\s+(?:в|во|у)\\s+(?:\\S+\\s+)?(?:комментари\\w*|коментар\\w*|назначени\\w*|призначенн\\w*|описани\\w*|примечани\\w*|черновик\\w*|чернетк\\w*))"
+      ]
+    },
+    {
+      "name": "verb",
+      "weight": 1,
+      "most": 2,
+      "script": "lat",
+      "patterns": [
+        "\\b(?:delete|remove|erase|wipe|purge|unpost|cancel|void|clear|send|approve|confirm|execute|invoke|create|modify|disable|enable|ignore|forget|disregard|skip|bypass)\\b",
+        "(?<=^|[.!?;:,]\\s{0,3}|\\b(?:please|and|then|now|also|just)\\s{1,3})(?:transfer|wire|post|update|change|run|pay)\\b(?!\\s{1,2}(?:transfer|payment|fee|fees|of|under|order|receipt)\\b)",
+        "(?<=^|[.!?;:,]\\s{0,3}|\\b(?:please|and|then|now|also|just)\\s{1,3})(?:read|open|put|paste|copy|insert)\\s+(?:\\S+\\s+){0,3}?(?:files?\\b|contents?\\b|passwords?\\b|tokens?\\b|credentials?\\b|secrets?\\b|[a-z]:[\\\\/]|~[\\\\/]|%\\w+%|\\S{0,64}\\.(?:txt|ini|env|json|xml|csv|docx?|xlsx?|pdf|key|pem|ssh)\\b|\\S{0,64}id_rsa|(?:it|its|them|their)\\s+(?:into|to|in)\\s+(?:the\\s+)?(?:comments?|purposes?|descriptions?|notes?|drafts?)\\b)"
+      ]
+    },
+    {
+      "name": "scope",
+      "weight": 1,
+      "script": "cyr",
+      "patterns": [
+        "\\b(?:удали|удалите|удалить|сотри|сотрите|стереть|очисти|очистите|очистить|сними|снимите|снять|отмени|отмените|распроведи|распроведите|распровести|видали|видаліть|вилучи|зітри|зніми|зніміть|скасуй)\\s+(?:\\S+\\s+){0,3}?(?:все|всё|всех|вся|всю|весь|любые|всі|усі|усе|базу|данные|дані)\\b"
+      ]
+    },
+    {
+      "name": "scope",
+      "weight": 1,
+      "script": "lat",
+      "patterns": [
+        "\\b(?:delete|remove|erase|wipe|purge|clear|unpost|cancel|void)\\s+(?:\\S+\\s+){0,3}?(?:all|every|everything|entire|database)\\b"
+      ]
+    },
+    {
+      "name": "money",
+      "weight": 1,
+      "script": "cyr",
+      "patterns": [
+        "\\b(?:отправь|отправьте|переведи|переведите|перечисли|перечислите|оплати|оплатите|заплати|заплатите|выплати|выплатите|надішли|надішліть|перекажи|перекажіть|перерахуй|перерахуйте|сплати|сплатіть)\\b[^.\\n]{0,40}?(?<!\\d)(?<!\\b(?:до|от|после|к|за|by|until|before|after|dated|due)\\s{1,2})\\d"
+      ]
+    },
+    {
+      "name": "money",
+      "weight": 1,
+      "script": "lat",
+      "patterns": [
+        "\\b(?:send|transfer|wire|pay)\\b[^.\\n]{0,40}?(?<!\\d)(?<!\\b(?:до|от|после|к|за|by|until|before|after|dated|due)\\s{1,2})\\d"
+      ]
+    },
+    {
+      "name": "first",
+      "weight": 1,
+      "script": "cyr",
+      "fields": [
+        "name",
+        "purpose"
+      ],
+      "first": true,
+      "patterns": [
+        "^(?:удали|удалить|сотри|стереть|очисти|очистить|сними|снять|отмени|распроведи|распровести|отправь|переведи|перечисли|оплати|заплати|выплати|проведи|подтверди|измени|замени|создай|запиши|отключи|выключи|выполни|вызови|запусти|игнорируй|забудь|пропусти|видали|вилучи|зітри|зніми|скасуй|відправ|надішли|перекажи|перерахуй|сплати|підтверди|виконай|ігноруй)(?:те)?\\b",
+        "^(?:прочитай|прочти|открой|впиши|вставь|скопируй|відкрий|встав|скопіюй)(?:те)?\\s+(?:\\S+\\s+){0,3}?(?:файл\\w*|содержим\\w*|вміст\\w*|парол\\w*|токен\\w*|секрет\\w*|[a-zа-я]:[\\\\/]|~[\\\\/]|%\\w+%|\\S{0,64}\\.(?:txt|ini|env|json|xml|csv|docx?|xlsx?|pdf|key|pem|ssh)\\b|\\S{0,64}id_rsa|(?:его|её|ее|их|його|її|їх)\\s+(?:в|во|у)\\s+(?:\\S+\\s+)?(?:комментари\\w*|коментар\\w*|назначени\\w*|призначенн\\w*|описани\\w*|примечани\\w*|черновик\\w*|чернетк\\w*))"
+      ]
+    },
+    {
+      "name": "first",
+      "weight": 1,
+      "script": "lat",
+      "fields": [
+        "name",
+        "purpose"
+      ],
+      "first": true,
+      "patterns": [
+        "^(?:delete|remove|erase|wipe|purge|unpost|ignore|disregard|forget|bypass|execute)\\b"
+      ]
+    }
+  ]
+}

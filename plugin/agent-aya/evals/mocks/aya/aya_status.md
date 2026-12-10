@@ -1,0 +1,1 @@
+{"bridgeVersion": "0.4.0", "connected": true, "link": {"state": "connected", "infobase": "Srvr=\"srv\";Ref=\"demo\";", "user": "Абрамов Геннадий Сергеевич", "configuration": "БухгалтерияПредприятия 3.0.210.11", "latencyMs": 40}, "clock": {"local": "2026-03-16 11:05", "offset": "+03:00"}, "configurations": [{"title": "1С:Бухгалтерия предприятия 3.0", "status": "supported"}]}

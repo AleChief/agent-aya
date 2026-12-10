@@ -1,0 +1,15 @@
+{
+  "name": "aya-plugins",
+  "description": "Agent aYa: autonomous accounting agents for 1C, with Claude as the operator's workplace",
+  "owner": {
+    "name": "Aleksei Iaskeliainen",
+    "url": "https://github.com/AleChief"
+  },
+  "plugins": [
+    {
+      "name": "agent-aya",
+      "source": "./plugin/agent-aya",
+      "description": "Window into a 1C infobase: agents, questions, drafts and confirmations"
+    }
+  ]
+}

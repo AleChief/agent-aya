@@ -1,0 +1,1 @@
+{"receiptId": "e1f2a3b4-c5d6-4e7f-8091-a2b3c4d5e6f7", "object": "Документ.СписаниеСРасчетногоСчета:aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", "versionBefore": 3, "versionAfter": 4}

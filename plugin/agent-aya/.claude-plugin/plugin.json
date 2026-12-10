@@ -1,0 +1,28 @@
+{
+  "name": "agent-aya",
+  "displayName": "Agent aYa",
+  "version": "0.0.174",
+  "description": "Window into a 1C infobase: autonomous accounting agents, their questions, drafts and confirmations. The data stays in 1C; the model gets the answers of 1C with labels in place of personal data.",
+  "author": {
+    "name": "Aleksei Iaskeliainen",
+    "url": "https://github.com/AleChief"
+  },
+  "homepage": "https://github.com/AleChief/agent-aya",
+  "documentationUrl": "https://github.com/AleChief/agent-aya#readme",
+  "supportUrl": "https://github.com/AleChief/agent-aya/issues",
+  "privacyPolicyUrl": "https://github.com/AleChief/agent-aya/blob/main/PRIVACY.md",
+  "repository": "https://github.com/AleChief/agent-aya",
+  "license": "MIT + Commons Clause",
+  "keywords": [
+    "1c",
+    "accounting",
+    "agents"
+  ],
+  "types": "./types/index.d.ts",
+  "icon": "./.claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "127.0.0.1"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+name: Предложение правки
+description: Что изменить в Agent aYa — в тексте, в поведении или в коде
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо! Крупное лучше обсудить до того, как оно написано: у части решений есть причины, которые не видны из кода.
+        Примеры и скриншоты — **только с демо-базы**. Уязвимость сюда не пишите — см. SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: Что не так сейчас
+      description: "Где и что происходит: шаг, текст, ответ Claude, форма 1С"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Что предлагаете
+      description: "Как должно быть; текст правки или патч можно вставить сюда"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Зачем
+      description: "Кому и в какой работе это поможет; ссылка на статью ИТС, если правка касается учёта"
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Условия
+      options:
+        - label: Примеры и скриншоты — только с демо-базы, персональных данных и реквизитов реальных организаций в них нет
+          required: true
+        - label: принимаю CLA.md — правку из этого issue автор может взять в Agent aYa на условиях соглашения о вкладе
+          required: true

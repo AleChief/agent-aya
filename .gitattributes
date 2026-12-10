@@ -1,0 +1,9 @@
+* text=auto
+# PowerShell 5.1 runs the bridge: Windows line endings
+*.ps1 text eol=crlf
+# The install set and pictures are binary
+*.cfe binary
+*.epf binary
+*.png binary
+# Supplier files as BP exports them (windows-1251, CRLF): byte for byte
+examples/upd/*.xml -text

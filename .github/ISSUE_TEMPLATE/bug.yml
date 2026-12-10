@@ -1,0 +1,76 @@
+name: Ошибка
+description: Agent aYa сделал не то, что ожидалось, или что-то не работает
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо! Скриншоты и журналы — **только с демо-базы**: чат и 1С показывают вам настоящие значения, в том числе
+        персональные данные. Уязвимость сюда не пишите — см. SECURITY.md.
+  - type: input
+    id: plugin
+    attributes:
+      label: Версия плагина
+      description: "Напишите /plugin в Claude и найдите agent-aya"
+      placeholder: "0.0.174"
+    validations:
+      required: true
+  - type: input
+    id: set
+    attributes:
+      label: Набор установки
+      description: "Что показал Claude после установки или обновления; или спросите его: «какие версии Agent aYa установлены?»"
+      placeholder: "9.27 (движок …, запись …, канал …, установщик …)"
+    validations:
+      required: true
+  - type: input
+    id: bp
+    attributes:
+      label: Редакция 1С:Бухгалтерии и платформа
+      description: "1С: «Справка» → «О программе»"
+      placeholder: "БП 3.0.210.11, платформа 8.3.27.2214, файловая"
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Клиент Claude
+      options:
+        - Claude Desktop (вкладка Code)
+        - Claude Code в терминале
+        - Другое (напишите ниже)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Что делали
+      description: "Шаги по порядку: что написали в чат, что нажали в 1С"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что ожидали
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что увидели
+      description: "Текст ответа или ошибки; скриншот можно перетащить сюда"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Журнал моста (необязательно)
+      description: 'Строки за время ошибки из %USERPROFILE%\.claude\plugins\data\agent-aya-aya-plugins\journal\<дата>.jsonl — только с демо-базы'
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Данные
+      options:
+        - label: Скриншоты и журналы — только с демо-базы, персональных данных и реквизитов реальных организаций в них нет
+          required: true
