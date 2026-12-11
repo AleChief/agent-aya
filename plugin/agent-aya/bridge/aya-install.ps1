@@ -144,6 +144,14 @@ function Install-Target([string]$Base) {
     }
     $target = Install-Parse $connect
     if ($target.error) { return $target }
+    # A network folder (\\server\share, \\?\UNC\...) the 1C start list does not have is refused before it is looked at: a look at a
+    # server nobody chose would send it the Windows sign-in of the user (NTLM). The bases of the list and of a link are the person's.
+    if ($Base -ne '' -and $target.kind -eq 'file' -and ([string]$target.path).StartsWith('\\')) {
+        $listed = @(Install-StartList | Where-Object { $parsed = Install-Parse $_.connect; -not $parsed.error -and $parsed.key -eq $target.key })
+        if ($listed.Count -eq 0) {
+            return @{ error = 'A file base in a network folder is taken only when the 1C start list has it: add the base to the list in 1C, then name it by its name in the list or by its folder as the list has it.' }
+        }
+    }
     # A base named by its folder or server\base is looked up in the start list too (a base whose properties say 8.3 was opened by
     # 8.5): the version of its entry chooses the client, as for a base named by its entry.
     if ($version -eq '') {
