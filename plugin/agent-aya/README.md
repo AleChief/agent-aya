@@ -5,7 +5,7 @@ Russia. A person asks about the infobase in plain words in Claude; agents inside
 the work that waits for a person (bank documents without a counterparty or contract, supplier invoices without a tax invoice,
 unposted documents) and prepare drafts. Nothing is written to the books without the person's explicit "yes" - in the
 confirmation dialog of Claude Code, which shows what changes, or in 1C (the drafts form «Черновики aYa») - and every write leaves a receipt
-it can be rolled back by.
+to roll it back by, as long as 1C still allows the rollback.
 
 The full instructions in Russian: https://github.com/AleChief/agent-aya (README of the repository). The article about the
 project: https://infostart.ru/1c/articles/2858221/
@@ -57,6 +57,6 @@ installer processing), either from Claude ("Install Agent aYa", «Установ
 
 MIT with the Commons Clause (https://github.com/AleChief/agent-aya/blob/main/LICENSE): free to use and change, including in a company and in
 services to its clients, and to install unchanged for clients, for a fee as well; a paid modification or adaptation for a client
-or a company, selling Agent aYa or a modified version, and hosting it for clients need an agreement with the author.
+or a company, selling Agent aYa or a modified version, and hosting it for clients as a paid service need an agreement with the author.
 
 Author: Aleksei Iaskeliainen.
