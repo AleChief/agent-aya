@@ -44,7 +44,7 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 [Console]::InputEncoding = $Utf8NoBom
 [Console]::OutputEncoding = $Utf8NoBom
 
-$BridgeVersion = '0.17.80'
+$BridgeVersion = '0.17.81'
 $PluginRoot = Split-Path -Parent $PSScriptRoot
 # Decision 125: the protected copy (under Program Files, where the policy of Claude Code starts the bridge) takes no AYA_*
 # override: a variable of the Windows user must not move the inbox, open another address or lengthen the wait of the window there.

@@ -12,7 +12,7 @@ body:
     attributes:
       label: Версия плагина
       description: "Напишите /plugin в Claude и найдите agent-aya"
-      placeholder: "0.0.174"
+      placeholder: "0.0.175"
     validations:
       required: true
   - type: input

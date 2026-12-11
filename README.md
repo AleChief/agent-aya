@@ -7,7 +7,7 @@
 **In short (English).** Agent aYa is an accountant's assistant for 1C:Accounting 3.0 (1C:Бухгалтерия предприятия 3.0): a
 Claude Code plugin with a local bridge and three 1C configuration extensions. A person asks questions about the infobase in
 plain words, and agents inside 1C find the work that waits for a person and prepare drafts. Nothing is posted without the
-person's explicit "yes", and every write leaves a receipt it can be rolled back by. Pilot stage, checked on the 1C demo base
+person's explicit "yes", and every write leaves a receipt to roll it back by, as long as 1C still allows the rollback. Pilot stage, checked on the 1C demo base
 only; Windows, 1C and Claude on the same computer. The rest of this page is in Russian; the plugin's own description in
 English is [plugin/agent-aya/README.md](plugin/agent-aya/README.md).
 
@@ -15,10 +15,10 @@ English is [plugin/agent-aya/README.md](plugin/agent-aya/README.md).
 
 Помощник бухгалтера для 1С:Бухгалтерии предприятия 3.0 (БП). Человек задаёт вопросы по базе обычными словами в программе
 Claude, а агенты в 1С по расписанию находят работу, которая ждёт человека, и готовят черновики. В учёт попадает только то,
-на что человек сказал «да», каждая запись оставляет квитанцию для отката.
+на что человек сказал «да», каждая запись оставляет квитанцию для отката, пока 1С его допускает.
 
 **Стадия - пилот.** Проверено на демо-базе 1С:Бухгалтерии предприятия 3.0.210, платформа 8.3.27; на рабочих базах клиентов
-не проверялся. Ставьте в копию базы: в рабочей базе агенты только читают. Бесплатно, как есть, без гарантий. Версии: плагин 0.0.174, набор для 1С «9.27» (движок 0.1.0.199, запись 0.1.0.90, канал
+не проверялся. Ставьте в копию базы: в рабочей базе агенты только читают. Бесплатно, как есть, без гарантий. Версии: плагин 0.0.175, набор для 1С «9.27» (движок 0.1.0.199, запись 0.1.0.90, канал
 0.1.0.34, установщик 0.1.0.19).
 
 [Установка](#1-установите-плагин) · [Тестирование](TESTING.md) · [Ограничения](#ограничения-и-известные-проблемы) ·
@@ -120,7 +120,10 @@ Claude. Обновить, откатить обновление или удал�
 «удали Agent aYa».
 
 **Способ 2, вручную.** Администрирование, Печатные формы, отчеты и обработки, Расширения, «Добавить из файла»:
-`AgentAYa.cfe`, `AgentAYaLink.cfe` и, только в копии базы, `AgentAYaWrite.cfe` из папки `plugin/agent-aya/install`.
+`AgentAYa.cfe`, `AgentAYaLink.cfe` и, только в копии базы, `AgentAYaWrite.cfe` из папки `plugin/agent-aya/install`. Если плагин
+ставился командами раздела 1, эта папка уже есть на компьютере: `%USERPROFILE%\.claude\plugins\marketplaces\aya-plugins\plugin\agent-aya\install`;
+иначе скачайте её со страницы [Releases](https://github.com/AleChief/agent-aya/releases) (архив «Source code») и сверьте
+SHA-256 файлов с `manifest.json` той же папки (PowerShell: `Get-FileHash <файл>`).
 Снимите флажок «Безопасный режим» у «Agent aYa — канал» и «Agent aYa — запись», у «Agent aYa» оставьте его включённым.
 Перезапустите 1С. Копию пометьте: Администрирование, Пульт aYa, вкладка «Защита», слово «копия», кнопка «Пометить
 копией / продлить». Включите историю изменений: Администрирование, Черновики aYa, «Включить историю» - без неё агенты
@@ -234,6 +237,11 @@ Claude Code командную строку (Bash, PowerShell), чтение и 
 Снять политику: администратор Windows удаляет `C:\Program Files\ClaudeCode\managed-settings.json` и папку
 `C:\Program Files\AgentAYa`, затем перезапускает Claude.
 
+Обновить Agent aYa под политикой: пока она стоит, Claude работает с копией в `C:\Program Files\AgentAYa`, и `claude plugin
+update` эту копию не меняет, а Claude из неё политику не перезаписывает. Поэтому: снимите политику, как сказано выше, обновите
+плагин командами раздела 1, затем попросите Claude снова записать политику Claude Code - копия запишется из новой версии
+(снова с запросом прав администратора Windows).
+
 ## Безопасность коротко
 
 - Связь идёт только из 1С к мосту на этом же компьютере (127.0.0.1), в базу снаружи не подключиться, веб-сервер не нужен.
@@ -297,7 +305,7 @@ MIT с условием Commons Clause (файл [LICENSE](LICENSE)). Прост
 - **Ставить и настраивать клиентам можно**, и за плату, в том числе в составе общего договора, — пока Agent aYa ставится
   как есть, без доработки.
 - **Только по договору с автором** — платная доработка и адаптация Agent aYa под нужды клиента или компании, продажа самого
-  Agent aYa или его изменённой версии, размещение у себя для клиентов. С этим — к автору.
+  Agent aYa или его изменённой версии, платное размещение у себя для клиентов как сервиса. С этим — к автору.
 - **Уже выпущенные версии:** лицензия на них не отзывается — кто получил версию, пользуется ею на этих условиях и дальше.
 - Программа поставляется «как есть», без гарантий.
 - 1С:Предприятие, 1С:Бухгалтерия, БСП, Claude и их товарные знаки принадлежат своим правообладателям и лицензией Agent aYa

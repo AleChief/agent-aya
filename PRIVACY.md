@@ -1,6 +1,6 @@
 # Privacy policy of Agent aYa
 
-Version of 9 December 2026 (plugin 0.0.174). Changes are published here with a new date. Русский текст - ниже.
+Version of 11 December 2026 (plugin 0.0.175). Changes are published here with a new date. Русский текст - ниже.
 
 Agent aYa runs on the user's own computer: a Claude Code plugin and three extensions of 1C:Accounting 3.0. The author runs no server
 for it, collects nothing and receives no data of a base. The organization that uses Agent aYa is the operator of the personal data
@@ -12,7 +12,8 @@ incoming folder of the base - to answer questions, run the agents and prepare dr
 
 **What is sent.** The person's questions and the answers of 1C go to the model as the user's conversation in Claude Code - to
 Anthropic under the user's own agreement (https://www.anthropic.com/legal/privacy), or to the API provider or gateway Claude Code is
-set up for. Passes of agents with the model, when the person enables them in 1C, send the same through `claude -p`. Before sending,
+set up for. What the person types, pastes or attaches in Claude goes as written: the bridge does not see it and masks nothing in
+it. Passes of agents with the model, when the person enables them in 1C, send the same through `claude -p`. Before sending,
 the bridge replaces personal data of people with labels such as `[ФИО-1]`: names and other fields of individuals, employees, contact
 persons and 1C users; a counterparty or an organization that is an individual or a sole proprietor, where 1C names it by a reference
 or a query selects its name as text; personal tax numbers, SNILS, phones, e-mails and passports in any text. The bridge keeps which
@@ -41,7 +42,7 @@ private «Report a vulnerability» of the repository (`SECURITY.md`).
 
 # Политика конфиденциальности Agent aYa
 
-Редакция от 9 декабря 2026 года (плагин 0.0.174). Изменения публикуются здесь с новой датой.
+Редакция от 11 декабря 2026 года (плагин 0.0.175). Изменения публикуются здесь с новой датой.
 
 Agent aYa работает на компьютере пользователя: плагин Claude Code и три расширения 1С:Бухгалтерии предприятия 3.0. У автора нет
 сервера, он ничего не собирает и данных базы не получает. Организация, которая пользуется Agent aYa, - оператор персональных данных
@@ -52,7 +53,8 @@ Agent aYa работает на компьютере пользователя: �
 отвечать на вопросы, вести агентов и готовить черновики.
 
 **Что уходит.** Вопросы человека и ответы 1С уходят модели как разговор пользователя в Claude Code - Anthropic по договору
-пользователя с ней или провайдеру API или шлюзу, на который настроен Claude Code. Проходы агентов с моделью, если человек их включил
+пользователя с ней или провайдеру API или шлюзу, на который настроен Claude Code. Что человек сам пишет, вставляет или прикладывает
+в Claude, уходит как есть: мост этого не видит и ничего в нём не заменяет. Проходы агентов с моделью, если человек их включил
 в 1С, отправляют то же через `claude -p`. Перед отправкой мост заменяет персональные данные людей метками вроде `[ФИО-1]`: имена и
 другие поля физлиц, сотрудников, контактных лиц и пользователей 1С; контрагента или организацию - физлицо или ИП там, где 1С
 называет их ссылкой или запрос выбрал название текстом; ИНН физлиц, СНИЛС, телефоны, почту и паспорта в любом тексте. Какая метка
