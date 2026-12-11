@@ -1,6 +1,6 @@
 # Privacy policy of Agent aYa
 
-Version of 9 December 2026 (plugin 0.0.174). Changes are published here with a new date. Русский текст - ниже.
+Version of 11 December 2026 (plugin 0.0.175). Changes are published here with a new date. Русский текст - ниже.
 
 Agent aYa runs on the user's own computer: a Claude Code plugin and three extensions of 1C:Accounting 3.0. The author runs no server
 for it, collects nothing and receives no data of a base. The organization that uses Agent aYa is the operator of the personal data
@@ -42,7 +42,7 @@ private «Report a vulnerability» of the repository (`SECURITY.md`).
 
 # Политика конфиденциальности Agent aYa
 
-Редакция от 9 декабря 2026 года (плагин 0.0.174). Изменения публикуются здесь с новой датой.
+Редакция от 11 декабря 2026 года (плагин 0.0.175). Изменения публикуются здесь с новой датой.
 
 Agent aYa работает на компьютере пользователя: плагин Claude Code и три расширения 1С:Бухгалтерии предприятия 3.0. У автора нет
 сервера, он ничего не собирает и данных базы не получает. Организация, которая пользуется Agent aYa, - оператор персональных данных

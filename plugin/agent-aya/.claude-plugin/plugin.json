@@ -1,7 +1,7 @@
 {
   "name": "agent-aya",
   "displayName": "Agent aYa",
-  "version": "0.0.174",
+  "version": "0.0.175",
   "description": "Window into a 1C infobase: autonomous accounting agents, their questions, drafts and confirmations. The data stays in 1C; the model gets the answers of 1C with labels in place of personal data.",
   "author": {
     "name": "Aleksei Iaskeliainen",
