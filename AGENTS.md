@@ -64,7 +64,7 @@ rules of 1C code below are for a change of the 1C part described in an issue or 
 
 ## Pull requests
 
-- One task, one branch from a fresh `main`, one pull request; fill in the template (what was wrong, what is done, why, risks,
+- One task, one branch from a fresh `dev`, one pull request into `dev` (`main` holds released versions only); fill in the template (what was wrong, what is done, why, risks,
   what was rejected, how it was checked).
 - The first pull request asks you to accept the contributor agreement (`CLA.md`); a change offered in an issue is taken only
   once its author ticked «принимаю CLA.md» ("I accept CLA.md") in the form or wrote it there.
